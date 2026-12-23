@@ -6695,6 +6695,8 @@ int32_t ad9361_bbpll_round_rate(struct refclk_scale *clk_priv, uint32_t rate,
 	if (rate < MIN_BBPLL_FREQ)
 		return MIN_BBPLL_FREQ;
 
+	if (!*prate)
+		return -EINVAL;
 	temp = rate;
 	tmp = no_os_do_div(&temp, *prate);
 	rate = temp;
@@ -6735,6 +6737,8 @@ int32_t ad9361_bbpll_set_rate(struct refclk_scale *clk_priv, uint32_t rate,
 	* Setup Loop Filter and CP Current
 	* Scale is 150uA @ (1280MHz BBPLL, 40MHz REFCLK)
 	*/
+	if (!(parent_rate >> 7))
+		return -EINVAL;
 	tmp = (rate >> 7) * 150ULL;
 	no_os_do_div(&tmp, (parent_rate >> 7) * 32UL);
 
