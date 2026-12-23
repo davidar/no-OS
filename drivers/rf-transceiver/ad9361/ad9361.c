@@ -6588,6 +6588,8 @@ int32_t ad9361_clk_factor_round_rate(struct refclk_scale *clk_priv,
 {
 	int32_t ret;
 
+	if (!*prate || !rate)
+		return -EINVAL;
 	if (rate >= *prate) {
 		clk_priv->mult = NO_OS_DIV_ROUND_CLOSEST(rate, *prate);
 		clk_priv->div = 1;
@@ -6622,6 +6624,8 @@ int32_t ad9361_clk_factor_set_rate(struct refclk_scale *clk_priv, uint32_t rate,
 	dev_dbg(&clk_priv->spi->dev, "%s: Rate %"PRIu32" Hz Parent Rate %"PRIu32" Hz",
 		__func__, rate, parent_rate);
 
+	if (!parent_rate || !rate)
+		return -EINVAL;
 	if (rate >= parent_rate) {
 		clk_priv->mult = NO_OS_DIV_ROUND_CLOSEST(rate, parent_rate);
 		clk_priv->div = 1;
