@@ -309,12 +309,17 @@ unsigned int no_os_hweight32(uint32_t word)
 
 /**
  * Calculate the quotient and the remainder of an integer division.
+ * A zero base sets the quotient and the remainder to 0 instead of trapping.
  */
 uint64_t no_os_do_div(uint64_t* n,
 		      uint64_t base)
 {
 	uint64_t mod = 0;
 
+	if (!base) {
+		*n = 0;
+		return 0;
+	}
 	mod = *n % base;
 	*n = *n / base;
 
