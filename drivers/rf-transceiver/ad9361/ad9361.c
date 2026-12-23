@@ -6844,6 +6844,8 @@ static int32_t ad9361_calc_rfpll_int_divder(struct ad9361_rf_phy *phy,
 		div++;
 	}
 
+	if (!parent_rate)
+		return -EINVAL;
 	*vco_div = div;
 	*vco_freq = freq;
 	tmp = no_os_do_div(&freq, parent_rate);
